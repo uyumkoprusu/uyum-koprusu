@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Uyum Köprüsü — Türkiye'de birlikte yaşam, bilgiye erişim ve toplumsal uyum için bilgilendirici platform.">
+<title>Uyum Köprüsü | Birlikte Yaşam, Birlikte Uyum</title>
+<style>
+:root{
+  --navy:#123b5d; --blue:#1f6b91; --sky:#eaf4f8; --sand:#f3eadb;
+  --cream:#fbfaf7; --ink:#233746; --muted:#637684; --white:#fff;
+  --line:#dce6e9; --gold:#c18b4b; --shadow:0 12px 35px rgba(18,59,93,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.7}
+a{color:inherit}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;color:var(--navy);font-size:1.2rem;letter-spacing:-.4px}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--navy);color:white;display:grid;place-items:center;font-size:1.35rem}
+nav{display:flex;align-items:center;gap:18px}
+nav a{text-decoration:none;font-size:.88rem;color:#405767;font-weight:650;white-space:nowrap}
+nav a:hover{color:var(--blue)}
+.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;color:var(--navy);font-weight:700}
+.hero{background:linear-gradient(115deg,#123b5d 0%,#1d6488 65%,#367f9b 100%);color:white;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-100px;top:-190px;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 95px rgba(255,255,255,.025)}
+.hero-inner{padding:88px 0 94px;position:relative;z-index:1;max-width:760px}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.76rem;font-weight:800;color:#d5eaf2}
+.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.05;letter-spacing:-2px;margin:16px 0}
+.hero p{font-size:1.12rem;max-width:690px;color:#e4f0f4}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;text-decoration:none;font-weight:750;border:1px solid transparent}
+.btn-light{background:white;color:var(--navy)}
+.btn-outline{border-color:rgba(255,255,255,.55);color:white}
+.section{padding:76px 0}
+.section-heading{max-width:720px;margin-bottom:30px}
+.kicker{color:var(--blue);font-weight:850;text-transform:uppercase;letter-spacing:1.5px;font-size:.74rem}
+h2{color:var(--navy);font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;letter-spacing:-1px;margin:8px 0 14px}
+.lead{color:var(--muted);font-size:1.04rem;margin:0}
+.intro-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:stretch}
+.intro-card,.quote-card{border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+.intro-card{background:white;border:1px solid var(--line)}
+.quote-card{background:var(--sand);display:flex;flex-direction:column;justify-content:center}
+.quote-card strong{font-size:1.45rem;line-height:1.35;color:var(--navy)}
+.quote-card span{margin-top:16px;color:#765c3e;font-weight:700}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.feature{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px rgba(18,59,93,.04)}
+.feature .icon{font-size:1.55rem}
+.feature h3{color:var(--navy);margin:10px 0 5px;font-size:1.05rem}
+.feature p{color:var(--muted);font-size:.92rem;margin:0}
+.soft{background:var(--sky)}
+.content-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.info-card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}
+.info-card h3{color:var(--navy);margin:0 0 10px;font-size:1.12rem}
+.info-card p{margin:0 0 10px;color:#536775}
+.info-card ul{padding-left:20px;margin:10px 0 0;color:#536775}
+.info-card li{padding:3px 0}
+.number{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--sky);color:var(--blue);font-weight:850;margin-bottom:12px}
+.callout{margin-top:22px;background:#fff8ec;border:1px solid #efdfc7;border-radius:16px;padding:18px 20px;color:#6e573a}
+.callout strong{color:#624522}
+.phrase-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.phrase{padding:12px 14px;background:#f4f8fa;border-radius:12px;border:1px solid #e5eef1}
+.phrase strong{display:block;color:var(--navy)}
+.sentence-list{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.sentence-card{background:#f4f8fa;border:1px solid #e5eef1;border-radius:12px;padding:13px 15px}
+.sentence-main{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;color:var(--navy);font-weight:750}
+.sentence-main button,.speak-word{border:0;background:#e1eff5;color:#155477;border-radius:9px;padding:7px 10px;font:inherit;font-weight:750;cursor:pointer;white-space:nowrap}
+.sentence-main button:hover,.speak-word:hover{background:#cfe4ee}
+.translation{font-size:.9rem;color:#536775;margin-top:4px}
+.translation b{color:#344f60}
+.phrase small{color:var(--muted);display:block;margin-top:5px}
+.phrase-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.speak-word{border:0;background:transparent;padding:0;color:var(--navy);font:inherit;font-weight:850;cursor:pointer;text-align:left}
+.speak-word:hover{color:var(--blue);text-decoration:underline}
+.speak-word:focus-visible{outline:3px solid #9bc9dc;outline-offset:4px;border-radius:4px}
+.translation{font-size:.87rem;color:#536775;margin-top:4px}
+.translation b{color:var(--navy);font-weight:750}
+.speak-hint{font-size:.82rem;color:var(--muted);margin-top:12px}
+.resource{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-top:10px;background:#fff}
+.resource a{color:var(--blue);font-weight:750;text-decoration:none}
+.resource a:hover{text-decoration:underline}
+.resource small{display:block;color:var(--muted)}
+.support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.support{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}
+.support h3{margin:0 0 5px;color:var(--navy)}
+.support p{margin:0 0 8px;color:var(--muted);font-size:.94rem}
+.support a{color:var(--blue);font-weight:750;text-decoration:none}
+.pill{display:inline-block;background:var(--sky);color:var(--blue);border-radius:99px;padding:4px 10px;font-size:.75rem;font-weight:800;margin-bottom:8px}
+footer{background:#102f49;color:#d8e5eb;padding:38px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+footer strong{color:white;font-size:1.15rem}
+footer p{margin:5px 0 0;color:#b7cbd5;font-size:.9rem}
+.backtop{color:white;text-decoration:none;border:1px solid #527086;border-radius:10px;padding:9px 13px}
+@media(max-width:900px){nav{gap:10px}nav a{font-size:.78rem}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+ .menu-btn{display:block}nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);padding:16px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+ nav.open{display:flex}nav a{font-size:.95rem}.hero-inner{padding:66px 0 76px}
+ .intro-grid,.content-grid,.support-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}
+ .section{padding:58px 0}.phrase-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#anasayfa"><span class="brand-mark">↗</span> Uyum Köprüsü</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menü ☰</button>
+  <nav id="mainNav" aria-label="Ana menü">
+   <a href="#turkce">Türkçe</a><a href="#yasam">Türkiye'de Yaşam</a><a href="#egitim">Eğitim & Sağlık</a>
+   <a href="#etkinlikler">Etkinlikler</a><a href="#destek">Destek Noktaları</a><a href="#onyargi">Önyargı</a><a href="#proje">Projemiz</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="anasayfa">
+ <div class="container hero-inner">
+  <div class="eyebrow">Birlikte yaşam • Karşılıklı anlayış • Dayanışma</div>
+  <h1>UYUM<br>KÖPRÜSÜ</h1>
+  <p class="lead" style="color:#e4f0f4;font-size:1.25rem">Birlikte Yaşam, Birlikte Uyum</p>
+  <p>Türkiye'de yaşayan göçmen ve mültecilerin günlük yaşam, eğitim, sağlık ve sosyal destek konularında ihtiyaç duyabilecekleri bilgilere daha kolay ulaşmaları için hazırlandı.</p>
+  <div class="hero-actions">
+   <a class="btn btn-light" href="#kesfet">Platformu keşfet&nbsp; ↓</a>
+   <a class="btn btn-outline" href="#destek">Destek noktalarını gör</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="kesfet">
+ <div class="container">
+  <div class="intro-grid">
+   <div class="intro-card">
+    <div class="kicker">Hoş geldiniz</div>
+    <h2>Yeni bir başlangıçta bilgi en güçlü yol arkadaşımızdır.</h2>
+    <p>Göç etmek; yeni bir dil öğrenmek, farklı bir kültüre alışmak, eğitim ve sağlık hizmetlerine ulaşmak ve yeni bir sosyal çevre kurmak gibi pek çok değişimi beraberinde getirebilir.</p>
+    <p>Uyum Köprüsü, bu süreçte yol gösterici olabilecek temel bilgileri bir araya getirir. Amacımız bilgiye erişimi kolaylaştırırken toplumda karşılıklı saygı, anlayış ve dayanışmayı da güçlendirmektir.</p>
+   </div>
+   <aside class="quote-card">
+    <strong>“Toplumsal uyum, herkesin birbirini tanıması ve birlikte yaşamayı öğrenmesiyle güçlenir.”</strong>
+    <span>Farklılıklarımızla birlikte daha güçlüyüz.</span>
+   </aside>
+  </div>
+  <div class="feature-grid">
+   <article class="feature"><div class="icon">🗣️</div><h3>Türkçe öğreniyorum</h3><p>Günlük kelimeler, pratik cümleler ve ücretsiz öğrenme kaynakları.</p></article>
+   <article class="feature"><div class="icon">🏙️</div><h3>Türkiye'de yaşam</h3><p>Ulaşım, günlük yaşam, kamu hizmetleri ve resmî işlemler.</p></article>
+   <article class="feature"><div class="icon">🎓</div><h3>Eğitim ve sağlık</h3><p>Okul süreçleri ve sağlık hizmetlerine erişim hakkında genel bilgiler.</p></article>
+   <article class="feature"><div class="icon">🤝</div><h3>Sosyal etkinlikler</h3><p>Kültür buluşmaları, dil grupları ve gönüllülük faaliyetleri.</p></article>
+   <article class="feature"><div class="icon">📍</div><h3>Destek noktaları</h3><p>Bilgi ve destek alınabilecek kurum ve kuruluşlar.</p></article>
+   <article class="feature"><div class="icon">🌍</div><h3>Önyargı ve damgalama</h3><p>Ayrımcılıkla mücadele ve kapsayıcı bir toplum için öneriler.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section soft" id="turkce">
+ <div class="container">
+  <div class="section-heading"><div class="kicker">01 / Türkçe öğreniyorum</div><h2>Yeni bir dile, yeni bir hayata merhaba!</h2><p class="lead">Türkçe iletişim kurabilmek; günlük işleri halletmeyi, ihtiyaçları anlatmayı ve yeni insanlarla tanışmayı kolaylaştırır. Aşağıdaki örnekler günlük iletişimde başlangıç noktası olabilir.</p></div>
+  <div class="content-grid">
+   <article class="info-card"><span class="number">1</span><h3>Günlük kelimeler</h3><p>Kelime veya cümlelerin yanındaki ses düğmesine basarak Türkçe telaffuzlarını dinleyebilirsiniz. Her örneğin Arapça ve İngilizce karşılığı da yer alır.</p><div class="phrase-list">
+    <div class="phrase"><div class="phrase-top"><button class="speak-word" type="button" onclick="speakTurkish('Merhaba')">🔊 Merhaba</button></div><div class="translation"><b>العربية:</b> مرحبًا</div><div class="translation"><b>English:</b> Hello</div><small>Selamlaşırken kullanılır.</small></div>
+    <div class="phrase"><div class="phrase-top"><button class="speak-word" type="button" onclick="speakTurkish('Teşekkür ederim')">🔊 Teşekkür ederim</button></div><div class="translation"><b>العربية:</b> شكرًا</div><div class="translation"><b>English:</b> Thank you</div><small>Minnettarlık belirtir.</small></div>
+    <div class="phrase"><div class="phrase-top"><button class="speak-word" type="button" onclick="speakTurkish('Lütfen')">🔊 Lütfen</button></div><div class="translation"><b>العربية:</b> من فضلك</div><div class="translation"><b>English:</b> Please</div><small>Kibar bir istekte bulunurken kullanılır.</small></div>
+    <div class="phrase"><div class="phrase-top"><button class="speak-word" type="button" onclick="speakTurkish('Evet')">🔊 Evet</button><button class="speak-word" type="button" onclick="speakTurkish('Hayır')">🔊 Hayır</button></div><div class="translation"><b>العربية:</b> نعم / لا</div><div class="translation"><b>English:</b> Yes / No</div><small>Olumlu veya olumsuz cevap verirken.</small></div>
+    <div class="phrase"><div class="phrase-top"><button class="speak-word" type="button" onclick="speakTurkish('Yardım')">🔊 Yardım</button></div><div class="translation"><b>العربية:</b> مساعدة</div><div class="translation"><b>English:</b> Help</div><small>Destek gerektiğinde.</small></div>
+    <div class="phrase"><div class="phrase-top"><button class="speak-word" type="button" onclick="speakTurkish('Anlamadım')">🔊 Anlamadım</button></div><div class="translation"><b>العربية:</b> لم أفهم</div><div class="translation"><b>English:</b> I didn't understand</div><small>Söyleneni anlayamadığınızda.</small></div>
+   </div><p class="speak-hint" id="speechStatus" aria-live="polite">Ses özelliği tarayıcınızın konuşma desteğini kullanır. Ses duyulmazsa cihazınızın ses ayarlarını kontrol edin.</p></article>
+   <article class="info-card"><span class="number">2</span><h3>Günlük konuşma cümleleri</h3><p>Her cümleyi dinleyebilir, Arapça ve İngilizce karşılığını inceleyebilirsiniz.</p><div class="sentence-list"><div class="sentence-card"><div class="sentence-main"><span>Benim adım …</span><button type="button" onclick="speakTurkish('Benim adım …')" aria-label="Benim adım … cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> اسمي …</div><div class="translation"><b>English:</b> My name is …</div></div><div class="sentence-card"><div class="sentence-main"><span>Türkçe öğreniyorum.</span><button type="button" onclick="speakTurkish('Türkçe öğreniyorum.')" aria-label="Türkçe öğreniyorum. cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> أنا أتعلم اللغة التركية.</div><div class="translation"><b>English:</b> I am learning Turkish.</div></div><div class="sentence-card"><div class="sentence-main"><span>Bana yardımcı olabilir misiniz?</span><button type="button" onclick="speakTurkish('Bana yardımcı olabilir misiniz?')" aria-label="Bana yardımcı olabilir misiniz? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> هل يمكنكم مساعدتي؟</div><div class="translation"><b>English:</b> Could you help me?</div></div><div class="sentence-card"><div class="sentence-main"><span>Bu adresi nasıl bulabilirim?</span><button type="button" onclick="speakTurkish('Bu adresi nasıl bulabilirim?')" aria-label="Bu adresi nasıl bulabilirim? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> كيف يمكنني الوصول إلى هذا العنوان؟</div><div class="translation"><b>English:</b> How can I find this address?</div></div><div class="sentence-card"><div class="sentence-main"><span>Otobüs durağı nerede?</span><button type="button" onclick="speakTurkish('Otobüs durağı nerede?')" aria-label="Otobüs durağı nerede? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> أين موقف الحافلة؟</div><div class="translation"><b>English:</b> Where is the bus stop?</div></div><div class="sentence-card"><div class="sentence-main"><span>Daha yavaş konuşabilir misiniz?</span><button type="button" onclick="speakTurkish('Daha yavaş konuşabilir misiniz?')" aria-label="Daha yavaş konuşabilir misiniz? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> هل يمكنكم التحدث ببطء أكثر؟</div><div class="translation"><b>English:</b> Could you speak more slowly?</div></div><div class="sentence-card"><div class="sentence-main"><span>Anlamadım, tekrar eder misiniz?</span><button type="button" onclick="speakTurkish('Anlamadım, tekrar eder misiniz?')" aria-label="Anlamadım, tekrar eder misiniz? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> لم أفهم، هل يمكنكم التكرار؟</div><div class="translation"><b>English:</b> I did not understand. Could you repeat that?</div></div></div></article>
+   <article class="info-card"><span class="number">3</span><h3>Hastanede ve eczanede</h3><div class="sentence-list"><div class="sentence-card"><div class="sentence-main"><span>Randevu almak istiyorum.</span><button type="button" onclick="speakTurkish('Randevu almak istiyorum.')" aria-label="Randevu almak istiyorum. cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> أريد حجز موعد.</div><div class="translation"><b>English:</b> I would like to make an appointment.</div></div><div class="sentence-card"><div class="sentence-main"><span>Doktorla görüşebilir miyim?</span><button type="button" onclick="speakTurkish('Doktorla görüşebilir miyim?')" aria-label="Doktorla görüşebilir miyim? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> هل يمكنني مقابلة الطبيب؟</div><div class="translation"><b>English:</b> May I see the doctor?</div></div><div class="sentence-card"><div class="sentence-main"><span>Kendimi iyi hissetmiyorum.</span><button type="button" onclick="speakTurkish('Kendimi iyi hissetmiyorum.')" aria-label="Kendimi iyi hissetmiyorum. cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> لا أشعر أنني بخير.</div><div class="translation"><b>English:</b> I do not feel well.</div></div><div class="sentence-card"><div class="sentence-main"><span>Eczane nerede?</span><button type="button" onclick="speakTurkish('Eczane nerede?')" aria-label="Eczane nerede? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> أين الصيدلية؟</div><div class="translation"><b>English:</b> Where is the pharmacy?</div></div><div class="sentence-card"><div class="sentence-main"><span>Bu ilacı nasıl kullanmalıyım?</span><button type="button" onclick="speakTurkish('Bu ilacı nasıl kullanmalıyım?')" aria-label="Bu ilacı nasıl kullanmalıyım? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> كيف يجب أن أستخدم هذا الدواء؟</div><div class="translation"><b>English:</b> How should I take this medicine?</div></div></div></article>
+   <article class="info-card"><span class="number">4</span><h3>Okulda ve markette</h3><div class="sentence-list"><div class="sentence-card"><div class="sentence-main"><span>Çocuğumun okul kaydı hakkında bilgi almak istiyorum.</span><button type="button" onclick="speakTurkish('Çocuğumun okul kaydı hakkında bilgi almak istiyorum.')" aria-label="Çocuğumun okul kaydı hakkında bilgi almak istiyorum. cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> أريد الحصول على معلومات حول تسجيل طفلي في المدرسة.</div><div class="translation"><b>English:</b> I would like information about enrolling my child in school.</div></div><div class="sentence-card"><div class="sentence-main"><span>Öğretmenle görüşebilir miyim?</span><button type="button" onclick="speakTurkish('Öğretmenle görüşebilir miyim?')" aria-label="Öğretmenle görüşebilir miyim? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> هل يمكنني التحدث مع المعلم؟</div><div class="translation"><b>English:</b> May I speak with the teacher?</div></div><div class="sentence-card"><div class="sentence-main"><span>Bu ürün ne kadar?</span><button type="button" onclick="speakTurkish('Bu ürün ne kadar?')" aria-label="Bu ürün ne kadar? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> كم سعر هذا المنتج؟</div><div class="translation"><b>English:</b> How much is this product?</div></div><div class="sentence-card"><div class="sentence-main"><span>Fiyatını öğrenebilir miyim?</span><button type="button" onclick="speakTurkish('Fiyatını öğrenebilir miyim?')" aria-label="Fiyatını öğrenebilir miyim? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> هل يمكنني معرفة سعره؟</div><div class="translation"><b>English:</b> Could I find out its price?</div></div><div class="sentence-card"><div class="sentence-main"><span>Aradığım ürün hangi reyonda?</span><button type="button" onclick="speakTurkish('Aradığım ürün hangi reyonda?')" aria-label="Aradığım ürün hangi reyonda? cümlesini dinle">🔊 Dinle</button></div><div class="translation"><b>العربية:</b> في أي قسم أجد المنتج الذي أبحث عنه؟</div><div class="translation"><b>English:</b> Which aisle is the product I am looking for in?</div></div></div></article>
+  </div>
+  <div class="info-card" style="margin-top:18px"><span class="number">5</span><h3>Türkçe öğrenmek için ücretsiz kaynaklar</h3><p>Her gün birkaç yeni kelime öğrenmek, kısa metinler okumak, Türkçe altyazılı eğitici içerikler izlemek ve konuşma pratiği yapmak gelişimi destekler. Halk eğitim merkezleri ve belediyelerin duyurduğu ücretsiz kurslar da araştırılabilir.</p>
+   <div class="resource"><div><strong>Yunus Emre Enstitüsü</strong><small>Türkçe öğrenme içerikleri ve çevrim içi kaynaklar</small></div><a href="https://www.yee.org.tr/" target="_blank" rel="noopener">Resmî site ↗</a></div>
+   <div class="resource"><div><strong>TRT Öğretmen / eğitici içerikler</strong><small>Türkçe dinleme ve öğrenme pratiği için içerikler</small></div><a href="https://www.trt.net.tr/" target="_blank" rel="noopener">Resmî site ↗</a></div>
+  </div>
+  <div class="callout"><strong>Unutmayın:</strong> Yeni bir dil öğrenmek zaman ve tekrar gerektirir. Hata yapmaktan çekinmeden pratik yapmak öğrenmeyi kolaylaştırır.</div>
+ </div>
+</section>
+
+<section class="section" id="yasam">
+ <div class="container">
+  <div class="section-heading"><div class="kicker">02 / Türkiye'de yaşam</div><h2>Günlük hayata adım adım uyum sağlayın.</h2><p class="lead">Ulaşım, alışveriş, belediye hizmetleri ve resmî işlemler hakkında temel bilgi sahibi olmak günlük yaşamı daha kolay ve güvenli hâle getirebilir.</p></div>
+  <div class="content-grid">
+   <article class="info-card"><span class="number">1</span><h3>Toplu taşıma nasıl kullanılır?</h3><p>Şehre göre otobüs, metro, tramvay, metrobüs, vapur veya minibüs gibi seçenekler bulunabilir. Uygulamalar ve güzergâhlar şehirden şehre değişir.</p><ul><li>Önce yaşadığınız şehirde kullanılan ulaşım kartını ve nereden alınabildiğini öğrenin.</li><li>Kartın dolum noktalarını, ücret tarifesini ve aktarma kurallarını kontrol edin.</li><li>Yolculuktan önce gideceğiniz adresi ve doğru yönü kontrol edin.</li><li>İndiğiniz durağı kaçırmamak için durak adlarını takip edin.</li></ul><p><strong>İpucu:</strong> İlk kez kullanıyorsanız görevliye veya güvenilir bir yolcuya “Bu araç … durağına gider mi?” diye sorabilirsiniz.</p></article>
+   <article class="info-card"><span class="number">2</span><h3>Belediye hizmetlerinden yararlanma</h3><p>Belediyeler; çevre temizliği, ulaşım, sosyal destek, danışmanlık, kurs ve kültürel faaliyetler gibi alanlarda hizmet sunabilir. Hizmetlerin kapsamı belediyeye göre değişir.</p><ul><li>Yaşadığınız ilçe belediyesinin resmî internet sitesinde “Hizmetler” ve “Sosyal Destek” bölümlerine bakın.</li><li>Başvuru için hangi belgelerin gerektiğini ve kimlerin yararlanabildiğini sorun.</li><li>Başvurunun internetten mi yoksa yüz yüze mi yapıldığını doğrulayın.</li><li>Başvuru yaptıysanız verilen takip numarasını veya başvuru belgesini saklayın.</li></ul></article>
+   <article class="info-card"><span class="number">3</span><h3>Resmî işlemler ve adres bilgisi</h3><p>İkamet, uluslararası koruma, geçici koruma, adres kaydı ve diğer resmî işlemler kişinin durumuna göre farklılık gösterebilir. Her işlem için aynı belgeler veya başvuru yolu geçerli olmayabilir.</p><ul><li>Önce hangi işlem için bilgiye ihtiyaç duyduğunuzu belirleyin.</li><li>Göç İdaresi Başkanlığının resmî açıklamalarını inceleyin veya yetkili birime danışın.</li><li>Adres değişikliği gibi konularda işlem yapmadan önce size uygulanacak güncel usulü doğrulayın.</li><li>Kimlik ve başvuru belgelerinizi güvenli tutun; fotoğraf veya kopyalarını herkese göndermeyin.</li></ul><a href="https://www.goc.gov.tr/" target="_blank" rel="noopener">Göç İdaresi Başkanlığı ↗</a></article>
+   <article class="info-card"><span class="number">4</span><h3>Market, banka ve günlük alışveriş</h3><p>Günlük alışverişte ürünün fiyatını, miktarını ve son kullanma tarihini kontrol etmek; bankacılık işlemlerinde ise güvenli davranmak önemlidir.</p><ul><li>Raf fiyatı ile kasada görünen fiyatı kontrol edin; fişinizi saklayın.</li><li>Ürün etiketindeki içerik ve son kullanma tarihine bakın.</li><li>Banka şifrenizi, doğrulama kodunuzu veya kart bilgilerinizi kimseyle paylaşmayın.</li><li>Bir belgeyi imzalamadan önce anlamadığınız noktaları sorun ve açıklama isteyin.</li></ul></article>
+  </div>
+  <div class="callout"><strong>Günlük yaşam için küçük hazırlık:</strong> Gideceğiniz yerin açık adresini ve telefonunu not edin; toplu taşıma güzergâhını önceden kontrol edin. Resmî işlem ve başvuru koşulları kişiye ve duruma göre değişebilir. İnternetteki eski bilgilere dayanmak yerine ilgili kurumdan güncel bilgi alın.</div>
+ </div>
+</section>
+
+<section class="section soft" id="egitim">
+ <div class="container">
+  <div class="section-heading"><div class="kicker">03 / Eğitim ve sağlık</div><h2>Herkes için eğitim ve sağlık hizmetlerine erişim.</h2><p class="lead">Eğitim ve sağlık, yaşamın ve toplumsal katılımın temel parçalarıdır. Bu hizmetlere başvuru yollarını öğrenmek ihtiyaç duyulan desteğe ulaşmayı kolaylaştırabilir.</p></div>
+  <div class="content-grid">
+   <article class="info-card"><span class="number">1</span><h3>Çocukların okula kaydı</h3><p>Çocukların eğitim hayatına katılması, öğrenmeleri ve sosyal çevre oluşturmaları açısından önemlidir. Kayıt süreci; çocuğun yaşı, eğitim geçmişi ve Türkiye'deki kayıt durumuna göre değişebilir.</p><ul><li>Önce yaşadığınız yerdeki ilçe millî eğitim müdürlüğüne veya uygun okula danışın.</li><li>Çocuğun kimlik ve önceki eğitim belgeleriyle ilgili hangi evrakların gerektiğini sorun.</li><li>Sınıf belirleme, kayıt ve varsa denklik sürecini yetkili birimden öğrenin.</li><li>Okulun rehberlik servisine dil desteği ve uyum konusunda danışın.</li></ul><a href="https://www.meb.gov.tr/" target="_blank" rel="noopener">Millî Eğitim Bakanlığı ↗</a></article>
+   <article class="info-card"><span class="number">2</span><h3>Kurslar ve yetişkin eğitimi</h3><p>Halk eğitim merkezleri ve belediyeler dönemsel olarak Türkçe, meslek edinme, dijital beceri ve hobi kursları açabilir. Kursların ücretsiz olup olmadığı ve katılım şartları programa göre değişir.</p><ul><li>Size en yakın halk eğitim merkezini veya belediyenin kurs birimini bulun.</li><li>Kursun dili, seviyesi, süresi, ücreti ve kayıt tarihini sorun.</li><li>Katılım için yaş, belge veya ikamet şartı bulunup bulunmadığını doğrulayın.</li></ul><a href="https://hbogm.meb.gov.tr/" target="_blank" rel="noopener">Hayat Boyu Öğrenme Genel Müdürlüğü ↗</a></article>
+   <article class="info-card"><span class="number">3</span><h3>Hastane randevusu ve sağlık hizmeti</h3><p>Aile sağlığı merkezleri, devlet hastaneleri ve diğer sağlık kuruluşları farklı hizmetler sunar. Sağlık hizmetlerinden yararlanma ve randevu alma koşulları kişinin kayıt ve yasal durumuna göre değişebilir.</p><ul><li>Hangi sağlık kuruluşuna başvurmanız gerektiğini aile sağlığı merkezi veya ilgili hastaneden öğrenin.</li><li>Randevu gerekiyorsa MHRS'nin resmî internet sitesi veya uygulamasını ve 182 hattını inceleyin; yabancı kimlik numaranızla işlem yapılıp yapılamadığını önceden doğrulayın.</li><li>Randevuya giderken gerekli kimlik ve sağlık belgelerinizi yanınızda bulundurun.</li><li>İlaç kullanımıyla ilgili soruları doktor veya eczacıya yöneltin; ilacı kendi kendinize değiştirmeyin.</li><li>Acil durumlarda 112 Acil Çağrı Merkezi'ni arayın.</li></ul><a href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener">MHRS resmî randevu sistemi ↗</a> · <a href="https://www.saglik.gov.tr/" target="_blank" rel="noopener">Sağlık Bakanlığı ↗</a></article>
+   <article class="info-card"><span class="number">4</span><h3>Psikolojik ve sosyal destek</h3><p>Yeni bir çevreye alışma sürecinde zorlanmak olağandır. İhtiyaç duyulduğunda sağlık kuruluşlarından, belediyelerin danışmanlık birimlerinden veya güvenilir sosyal destek kuruluşlarından yardım istenebilir.</p><ul><li>Kamu hastanesindeki ilgili poliklinik veya danışmanlık birimine başvuru yolunu sorun.</li><li>Belediyenizin sosyal destek ve psikolojik danışmanlık hizmetlerini araştırın.</li><li>Çocuklar ve gençler için okul rehberlik servisiyle görüşün.</li><li>Hizmetin ücretsiz olup olmadığını, başvuru koşullarını ve tercüman desteği bulunup bulunmadığını önceden sorun.</li></ul></article>
+  </div>
+  <div class="callout"><strong>Başvuruya gitmeden önce:</strong> Kurumun adresini ve çalışma saatlerini kontrol edin; gerekli belgeleri ve randevu şartını sorun. Sağlık hizmetlerinden yararlanma koşulları kişisel duruma göre değişebilir. Bu bölüm genel bilgilendirme amacı taşır; kişisel sağlık veya hukuki danışmanlık yerine geçmez. Güncel koşulları ilgili resmî kurumdan doğrulayın.</div>
+ </div>
+</section>
+
+<section class="section" id="etkinlikler">
+ <div class="container">
+  <div class="section-heading"><div class="kicker">04 / Sosyal etkinlikler</div><h2>Türkiye'de sunulan sosyal ve kültürel faaliyetleri keşfedin.</h2><p class="lead">Uyum Köprüsü etkinlik düzenlemez. Bu bölümde, Türkiye'de belediyeler ve kamu kurumları tarafından gerçekleştirilebilen kurs, kültür, sanat ve sosyal katılım faaliyetlerine nereden ulaşabileceğinizi tanıtıyoruz.</p></div>
+  <div class="content-grid">
+   <article class="info-card"><span class="number">1</span><h3>Belediyelerin kültür ve sanat programları</h3><p>Birçok belediye dönemsel olarak konser, sergi, tiyatro, sinema gösterimi, kültür gezisi ve atölye gibi programlar düzenleyebilir.</p><p>Yaşadığınız belediyenin “Kültür-Sanat” veya “Etkinlikler” sayfasından güncel takvimi ve katılım koşullarını kontrol edin.</p></article>
+   <article class="info-card"><span class="number">2</span><h3>Halk eğitim merkezi kursları</h3><p>Halk eğitimi merkezlerinde ihtiyaçlara göre mesleki, sosyal, kültürel ve kişisel gelişim kursları açılabilir. Kurs çeşitleri ve kayıt koşulları merkeze ve döneme göre değişir.</p><a href="https://hbogm.meb.gov.tr/" target="_blank" rel="noopener">Hayat Boyu Öğrenme Genel Müdürlüğü ↗</a></article>
+   <article class="info-card"><span class="number">3</span><h3>Gençlik merkezleri</h3><p>Gençlik merkezlerinde yaş gruplarına ve merkezin imkânlarına göre spor, sanat, müzik, eğitim ve sosyal gelişim faaliyetleri sunulabilir.</p><p>Bulunduğunuz ildeki merkezlerin programlarını ve yaş/başvuru koşullarını ilgili kurumdan öğrenin.</p><a href="https://genclikhizmetleri.gov.tr/" target="_blank" rel="noopener">Gençlik Hizmetleri ↗</a></article>
+   <article class="info-card"><span class="number">4</span><h3>Kütüphane ve okuma faaliyetleri</h3><p>Halk kütüphanelerinde kitap okuma, çocuklara yönelik çalışmalar, söyleşiler ve çeşitli kültürel programlar düzenlenebilir.</p><p>Yakınınızdaki kütüphanenin duyurularını ve üyelik koşullarını inceleyin.</p><a href="https://kygm.ktb.gov.tr/" target="_blank" rel="noopener">Kütüphaneler ve Yayımlar Genel Müdürlüğü ↗</a></article>
+   <article class="info-card"><span class="number">5</span><h3>Gönüllülük ve dayanışma çalışmaları</h3><p>Sivil toplum kuruluşları ve yerel kurumlar çevre, eğitim, kültür ve sosyal dayanışma alanlarında gönüllülük fırsatları sunabilir.</p><p>Katılım öncesinde kurumun güvenilirliğini, görev tanımını ve varsa yaş/izin koşullarını kontrol edin.</p></article>
+   <article class="info-card"><span class="number">6</span><h3>Nasıl bilgi alabilirsiniz?</h3><ul><li>Yaşadığınız ilçe belediyesinin resmî web sitesini takip edin.</li><li>Halk eğitim merkezi veya gençlik merkezine danışın.</li><li>Etkinliğin tarihini, ücretini, yaş sınırını ve kayıt şartlarını önceden doğrulayın.</li><li>Programların her şehirde ve her dönemde aynı olmayabileceğini unutmayın.</li></ul></article>
+  </div>
+  <div class="callout"><strong>Bilgilendirme:</strong> Burada belirtilenler Türkiye'deki kurumlarda karşılaşılabilecek faaliyet türlerine örnektir; belirli bir etkinliğin şu anda açık olduğu veya herkesin katılabileceği anlamına gelmez. Güncel program ve başvuru koşullarını ilgili kurumun resmî duyurusundan kontrol edin.</div>
+ </div>
+</section>
+
+<section class="section soft" id="destek">
+ <div class="container">
+  <div class="section-heading"><div class="kicker">05 / Destek noktaları</div><h2>İhtiyaç duyduğunuzda başvurabileceğiniz kurumlar.</h2><p class="lead">Eğitim, sağlık, sosyal destek ve bilgilendirme konularında farklı kurumlar hizmet sunabilir. Başvuru şartları ve hizmet kapsamı bulunduğunuz yere ve kişisel durumunuza göre değişebilir.</p></div>
+  <div class="support-grid">
+   <article class="support"><span class="pill">Resmî bilgilendirme</span><h3>Göç İdaresi Başkanlığı</h3><p>Göç mevzuatı, ikamet ve koruma süreçleri gibi konularda resmî bilgilendirme yapar.</p><p><strong>Ne zaman başvurulur?</strong> Göç işleminiz, kayıt durumunuz veya resmî başvuru yolunuz hakkında bilgiye ihtiyaç duyduğunuzda.</p><a href="https://www.goc.gov.tr/" target="_blank" rel="noopener">goc.gov.tr ↗</a><p><strong>YİMER 157:</strong> Yabancılar İletişim Merkezi. Arama koşullarını ve hizmet dillerini resmî kanaldan kontrol edin.</p></article>
+   <article class="support"><span class="pill">İnsani yardım</span><h3>Türk Kızılay</h3><p>İnsani yardım, afet desteği ve farklı sosyal destek çalışmaları yürütür.</p><p><strong>Ne zaman başvurulur?</strong> Bulunduğunuz yerdeki yardım ve destek programlarını öğrenmek istediğinizde. Her programın uygunluk ve başvuru koşulları farklı olabilir.</p><a href="https://www.kizilay.org.tr/" target="_blank" rel="noopener">kizilay.org.tr ↗</a></article>
+   <article class="support"><span class="pill">Yerel hizmetler</span><h3>Belediyeler</h3><p>İlçe belediyeleri sosyal destek, danışmanlık, kurs, ulaşım ve kültürel faaliyetler sunabilir.</p><p><strong>Ne zaman başvurulur?</strong> Yaşadığınız yerdeki sosyal yardım, kurs veya yerel hizmetleri araştırırken. Önce kendi belediyenizin resmî sitesini kontrol edin.</p><a href="https://www.tbb.gov.tr/" target="_blank" rel="noopener">Türkiye Belediyeler Birliği ↗</a></article>
+   <article class="support"><span class="pill">Çocuk hakları</span><h3>UNICEF Türkiye</h3><p>Çocuk hakları, korunma, eğitim ve çocukların iyi olma hâli konularında çalışmalar yürütür.</p><p><strong>Nasıl kullanılır?</strong> Çocuk hakları ve programlar hakkında bilgi edinmek için yayınlarını ve duyurularını inceleyin. Bireysel hizmet veya başvuru için ilgili yerel yetkili kuruma yönlendirme gerekip gerekmediğini kontrol edin.</p><a href="https://www.unicef.org/turkiye" target="_blank" rel="noopener">unicef.org/turkiye ↗</a></article>
+   <article class="support"><span class="pill">Mülteci koruması</span><h3>UNHCR Türkiye</h3><p>Mültecilerin korunması, hakları ve ilgili hizmetlere erişim hakkında bilgilendirme çalışmaları yürütür.</p><p><strong>Nasıl kullanılır?</strong> Güncel bilgilendirme içeriklerini ve Türkiye'deki hizmetlere ilişkin yönlendirmeleri inceleyin. Acil veya bireysel işlemler için yetkili kurumla doğrudan iletişime geçin.</p><a href="https://www.unhcr.org/tr/" target="_blank" rel="noopener">unhcr.org/tr ↗</a></article>
+   <article class="support"><span class="pill">Acil yardım</span><h3>112 Acil Çağrı Merkezi</h3><p>Acil sağlık, güvenlik, yangın ve benzeri acil durumlarda aranır.</p><p><strong>Ararken:</strong> Olayın ne olduğunu, bulunduğunuz yeri ve mümkünse yakınınızdaki belirgin bir noktayı açıkça söyleyin. Görevlinin sorularını yanıtlayın ve telefonu kapatmadan önce yönlendirmelerini dinleyin.</p><a href="https://www.112.gov.tr/" target="_blank" rel="noopener">112.gov.tr ↗</a></article>
+  </div>
+  <div class="callout"><strong>Hangi konuda nereye başvurmalıyım?</strong><ul><li>Göç işlemleri ve resmî statüyle ilgili sorular: Göç İdaresi Başkanlığı ve YİMER 157.</li><li>Yerel sosyal yardım, kurs ve belediye hizmetleri: Yaşadığınız ilçe belediyesi.</li><li>Sağlık hizmetleri ve randevu: İlgili sağlık kuruluşu, MHRS veya 182; uygunluk durumunuzu önceden doğrulayın.</li><li>Acil sağlık veya güvenlik durumu: 112.</li></ul><strong>Güvenli başvuru:</strong> Kişisel belgelerinizi ve kimlik bilgilerinizi yalnızca yetkili ve güvenilir kurumlarla, gerekli olduğu durumlarda paylaşın. Kurumların güncel hizmet ve başvuru koşullarını kendi resmî kanallarından doğrulayın.</div>
+ </div>
+</section>
+
+<section class="section" id="onyargi">
+ <div class="container">
+  <div class="section-heading"><div class="kicker">06 / Önyargı ve damgalama</div><h2>Farklılıklarımız bizi ayırmaz.</h2><p class="lead">Birlikte yaşamanın temeli, insanları kökenleri veya kültürleri üzerinden yargılamadan tanımaya ve eşit haklara saygı göstermeye dayanır.</p></div>
+  <div class="content-grid">
+   <article class="info-card"><span class="number">1</span><h3>Önyargı nedir?</h3><p>Önyargı, bir kişi veya grup hakkında yeterli bilgi edinmeden oluşturulan peşin yargıdır. Yanlış veya eksik bilgiler, toplumda genellemelerin yayılmasına neden olabilir.</p></article>
+   <article class="info-card"><span class="number">2</span><h3>Damgalama nedir?</h3><p>Damgalama, bir kişinin veya grubun belirli özellikleri nedeniyle olumsuz etiketlenmesi ve dışlanmasıdır. İnsanları yalnızca geldikleri ülkeye, konuştukları dile veya kültürlerine göre değerlendirmek buna örnek olabilir.</p></article>
+   <article class="info-card"><span class="number">3</span><h3>Karşılaşılabilecek güçlükler</h3><ul><li>Günlük yaşamda ayrımcı tutumlarla karşılaşmak</li><li>Eğitim veya iş ortamında dışlanmak</li><li>Dil farklılığı nedeniyle iletişim kurmakta zorlanmak</li><li>Yalnızlık ve topluma ait olamama hissi yaşamak</li><li>Çocukların okulda akran zorbalığıyla karşılaşması</li></ul></article>
+   <article class="info-card"><span class="number">4</span><h3>Damgalamanın etkileri</h3><p>Ayrımcılık; sosyal ilişkileri zayıflatabilir, kişinin kendini güvende ve kabul edilmiş hissetmesini zorlaştırabilir. Çocuklar ve gençler için okul ortamında destekleyici ve kapsayıcı bir yaklaşım özellikle önemlidir.</p></article>
+   <article class="info-card"><span class="number">5</span><h3>Önyargılarla nasıl mücadele ederiz?</h3><ul><li>Farklı kültürleri tanımaya açık olalım.</li><li>İnsanları birey olarak değerlendirelim.</li><li>Ayrımcı söylemlere karşı duyarlı davranalım.</li><li>Yanlış bilgileri güvenilir kaynaklardan kontrol edelim.</li><li>Çocuklar arasında arkadaşlığı ve dayanışmayı destekleyelim.</li></ul></article>
+   <article class="info-card"><span class="number">6</span><h3>Hepimize düşen sorumluluk</h3><p>Toplumsal uyum yalnızca göç eden kişilerin değil, toplumun tüm üyelerinin katkısıyla gelişir. Birbirimizi dinlemek, ortak alanları paylaşmak ve eşitliğe saygı göstermek daha kapsayıcı bir yaşamın temelidir.</p></article>
+  </div>
+  <div class="callout"><strong>Unutmayalım:</strong> İnsanları farklılıklarıyla değil, insan oldukları için değerli görmeliyiz.</div>
+ </div>
+</section>
+
+<section class="section soft" id="proje">
+ <div class="container">
+  <div class="section-heading"><div class="kicker">Projemiz hakkında</div><h2>Bilgiye erişimden birlikte yaşama kültürüne.</h2><p class="lead">Uyum Köprüsü, toplumsal sorumluluk ve farkındalık amacıyla hazırlanmış bilgilendirici bir platform tasarımıdır.</p></div>
+  <div class="intro-grid">
+   <div class="intro-card"><h3 style="color:var(--navy);margin-top:0">Projenin amacı</h3><p>Türkiye'de yaşayan göçmen ve mültecilerin toplumsal yaşama katılımını kolaylaştırmak, temel hizmetler hakkında bilgiye erişimlerini desteklemek ve toplumdaki önyargıların azaltılmasına katkıda bulunmak.</p><p>Platform; dil öğrenme, günlük yaşam, eğitim, sağlık, sosyal destek ve toplumsal dayanışma konularında başlangıç niteliğinde bilgiler sunar.</p></div>
+   <aside class="quote-card"><strong>Hedefimiz daha kapsayıcı, eşitlikçi ve dayanışmacı bir toplum.</strong><span>Birlikte öğrenir, birlikte güçleniriz.</span></aside>
+  </div>
+  <div class="feature-grid">
+   <article class="feature"><h3>Bilgiye erişim</h3><p>İhtiyaç duyulan temel bilgileri anlaşılır bir yapıda sunmak.</p></article>
+   <article class="feature"><h3>İletişimi desteklemek</h3><p>Dil ve iletişim engellerinin azaltılmasına katkı sağlamak.</p></article>
+   <article class="feature"><h3>Farkındalık oluşturmak</h3><p>Ayrımcılık ve damgalamayla mücadeleyi desteklemek.</p></article>
+  </div>
+  <div class="callout"><strong>Bilgilendirme notu:</strong> Uyum Köprüsü bağımsız bir bilgilendirme projesidir; resmî kurum veya başvuru sistemi değildir. Buradaki içerikler genel bilgilendirme amacı taşır. Mevzuat, hizmet kapsamı ve başvuru koşulları değişebileceğinden işlem yapmadan önce ilgili kurumun resmî açıklamalarını kontrol edin.</div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div><strong>UYUM KÖPRÜSÜ</strong><p>Birlikte Yaşam, Birlikte Uyum</p><p>© 2026 Uyum Köprüsü • Bilgilendirme ve farkındalık projesi</p></div>
+  <a class="backtop" href="#anasayfa">Yukarı dön ↑</a>
+ </div>
+</footer>
+<script>
+function speakTurkish(word){
+ const status=document.getElementById('speechStatus');
+ if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+  if(status) status.textContent='Tarayıcınız sesli okuma özelliğini desteklemiyor. Güncel bir tarayıcı deneyebilirsiniz.';
+  return;
+ }
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(word);
+ utterance.lang='tr-TR';
+ utterance.rate=0.88;
+ utterance.onstart=()=>{if(status) status.textContent='Dinliyorsunuz: '+word;};
+ utterance.onend=()=>{if(status) status.textContent='Telaffuzu tekrar dinlemek için ses düğmesine yeniden basabilirsiniz.';};
+ utterance.onerror=()=>{if(status) status.textContent='Ses oynatılamadı. Cihazınızın ses ayarlarını kontrol edin.';};
+ window.speechSynthesis.speak(utterance);
+}
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',()=>{
+ const open=nav.classList.toggle('open');
+ menuBtn.setAttribute('aria-expanded',String(open));
+});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+ nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
+}));
+</script>
+</body>
+</html>
